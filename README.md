@@ -19,7 +19,7 @@ A Python command-line application that reads student records from a CSV file, ca
 ## Installation & Virtual Environment Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Ashokreddy45/task2.git
    cd task2
    ```
 2. Create and activate the virtual environment:
