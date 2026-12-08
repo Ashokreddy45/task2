@@ -1,7 +1,6 @@
 import csv
 from pathlib import Path
 
-
 def load_students(csv_path: str | Path) -> list[dict]:
     students = []
     with open(csv_path, mode="r", encoding="utf-8", newline="") as file:
@@ -13,8 +12,7 @@ def load_students(csv_path: str | Path) -> list[dict]:
             })
     return students
 
-
-def analyze_performance(students: list[dict], pass_mark: float = 40.0) -> dict:
+def analyze_performance(students: list[dict], pass_mark: float = 50.0) -> dict:
     if not students:
         return {
             "total_students": 0,
@@ -38,8 +36,7 @@ def analyze_performance(students: list[dict], pass_mark: float = 40.0) -> dict:
         "failed": failed,
     }
 
-
-def format_report(results: dict, pass_mark: float = 40.0) -> str:
+def format_report(results: dict, pass_mark: float = 50.0) -> str:
     lines = [
         "=" * 45,
         "       STUDENT PERFORMANCE REPORT",
@@ -53,7 +50,7 @@ def format_report(results: dict, pass_mark: float = 40.0) -> str:
         lines.append(f"Highest Scorer : {top['name']} ({top['marks']:.0f})")
 
     lines.append("-" * 45)
-    lines.append(f"PASSED (Marks >= {pass_mark:.0f}):")
+    lines.append(f"Passed Students: {len(results['passed'])} (Marks >= {pass_mark:.0f})")
     if results["passed"]:
         for s in results["passed"]:
             lines.append(f"  - {s['name']}: {s['marks']:.0f}")
@@ -61,7 +58,7 @@ def format_report(results: dict, pass_mark: float = 40.0) -> str:
         lines.append("  None")
 
     lines.append("-" * 45)
-    lines.append(f"FAILED (Marks < {pass_mark:.0f}):")
+    lines.append(f"Failed Students: {len(results['failed'])} (Marks < {pass_mark:.0f})")
     if results["failed"]:
         for s in results["failed"]:
             lines.append(f"  - {s['name']}: {s['marks']:.0f}")
